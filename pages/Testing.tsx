@@ -1,7 +1,8 @@
 
 import React, { useState } from 'react';
 import { Card, SectionHeader, Button, Badge } from '../components/UI';
-import { Play, FlaskConical, Terminal, Image as ImageIcon } from 'lucide-react';
+import { Play, FlaskConical, Terminal, Image as ImageIcon, Key } from 'lucide-react';
+import { GoogleGenAI } from "@google/genai";
 
 export const Testing = () => {
   const [logs, setLogs] = useState<string[]>([]);
@@ -10,25 +11,63 @@ export const Testing = () => {
 
   const addLog = (msg: string) => setLogs(prev => [...prev, `[${new Date().toLocaleTimeString()}] ${msg}`]);
 
+  const handleKeySelection = async () => {
+    try {
+      if (typeof window !== 'undefined' && (window as any).aistudio) {
+        await (window as any).aistudio.openSelectKey();
+        addLog("Key selector triggered.");
+      }
+    } catch (err) {
+      addLog("Error triggering key selector.");
+    }
+  };
+
   const runTest = async () => {
+    // Check for API key selection
+    if (typeof window !== 'undefined' && (window as any).aistudio) {
+      const hasKey = await (window as any).aistudio.hasSelectedApiKey();
+      if (!hasKey) {
+        addLog("No API key selected. Opening selector...");
+        await (window as any).aistudio.openSelectKey();
+      }
+    }
+
     setGenerating(true);
     setLogs([]);
     addLog("Initializing AI Pipeline Test...");
     addLog("Fetching Merchant API credentials...");
-    setTimeout(() => {
-        addLog("Model processing started...");
+    
+    try {
+        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+        addLog("SDK Initialized with current process context.");
+        
         setTimeout(() => {
-            addLog("Frames synthesized. Rendering output...");
-            setVideoUrl('https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4');
-            setGenerating(false);
-            addLog("Test completed successfully (0x0).");
-        }, 2000);
-    }, 1500);
+            addLog("Model processing started...");
+            setTimeout(() => {
+                addLog("Frames synthesized. Rendering output...");
+                setVideoUrl('https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4');
+                setGenerating(false);
+                addLog("Test completed successfully (0x0).");
+            }, 2000);
+        }, 1500);
+    } catch (err: any) {
+        addLog(`Pipeline Error: ${err.message}`);
+        setGenerating(false);
+    }
   };
 
   return (
     <div className="space-y-8">
-      <SectionHeader title="Testing" subtitle="AI pipeline + Web3 test tools in one place." />
+      <div className="flex justify-between items-end">
+        <SectionHeader title="Testing" subtitle="AI pipeline + Web3 test tools in one place." />
+        <Button 
+          variant="secondary" 
+          onClick={handleKeySelection} 
+          className="mb-8 flex items-center gap-2 text-[10px]"
+        >
+          <Key size={14} /> Update API Key
+        </Button>
+      </div>
 
       <div className="flex gap-4 mb-8">
         <button className="bg-[#FFD400] nb-border px-6 py-2.5 font-black uppercase text-xs flex items-center gap-2 nb-shadow-sm">
