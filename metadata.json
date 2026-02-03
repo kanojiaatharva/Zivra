@@ -1,0 +1,8 @@
+{
+  "name": "ARC Studio – Merchant",
+  "description": "A bold, minimal Merchant Studio for Agentic Retail Commerce, featuring AI media generation and USDC testnet payment workflows.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
