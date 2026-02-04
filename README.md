@@ -1,4 +1,4 @@
-# ARC — AI Merchant Studio & Storefront
+# Zivra — AI Merchant Studio & Storefront
 
 > **Pay-to-Generate Retail Content with USDC on Arc**
 
