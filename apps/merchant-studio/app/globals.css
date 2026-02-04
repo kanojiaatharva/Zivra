@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  /* Match Jobs page background (Tailwind: bg-amber-50) */
+  --background: #fffbeb;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Slightly crisper text rendering for monochrome UI */
+* {
+  text-rendering: geometricPrecision;
+}

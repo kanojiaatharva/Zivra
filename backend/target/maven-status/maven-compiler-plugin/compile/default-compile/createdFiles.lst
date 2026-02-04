@@ -1,0 +1,3 @@
+com\merchantstudio\api\ApiApplication.class
+com\merchantstudio\api\service\GeminiService.class
+com\merchantstudio\api\controller\JobController.class

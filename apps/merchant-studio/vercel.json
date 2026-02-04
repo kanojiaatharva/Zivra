@@ -1,0 +1,14 @@
+{
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+  "functions": {
+    "app/**/*": {
+      "maxDuration": 59
+    },
+    "pages/**/*": {
+      "maxDuration": 59
+    }
+  }
+}
